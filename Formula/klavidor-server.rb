@@ -5,23 +5,23 @@ class KlavidorServer < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.0/klavidor-server-0.7.0-aarch64-apple-darwin.tar.gz"
-      sha256 "87a3a99c088f5193e7ee2c66babd153dc61dfd8a05b6bdc5d3383888d80c0ee6"
+      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.1/klavidor-server-0.7.1-aarch64-apple-darwin.tar.gz"
+      sha256 "bd21bac83073e1bc871d0a31f1534827529c5b07013aae899b1447820a043ab6"
     end
     on_intel do
-      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.0/klavidor-server-0.7.0-x86_64-apple-darwin.tar.gz"
-      sha256 "c012bc194b067bf26e8f550c1e21d00068f2fc2d017de3dcdd07a36c34a042a7"
+      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.1/klavidor-server-0.7.1-x86_64-apple-darwin.tar.gz"
+      sha256 "297513bfc561fca1f61aeb4ab6dbf2ab8b5ee13688b1f0524acc378dc2253560"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.0/klavidor-server-0.7.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "a7e30dbf2725615e73a7abab54fd8f9e6a53cae2860f95e3518aec1eddc7f107"
+      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.1/klavidor-server-0.7.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "1483fb8c676ba85bd95bb266cd87f76596306a41a497335b0eae2835a15f6139"
     end
     on_intel do
-      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.0/klavidor-server-0.7.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "4996f7cc3ad640a738b10d28c95ce38fda1c00d3c65b2fcfae4520f3aeba6a4f"
+      url "https://github.com/Arsslensoft/Klavidor-Server/releases/download/v0.7.1/klavidor-server-0.7.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "52a5321bc419a730d632c9ec27bf86f4ded1dc7d018f6722fe78937c824de720"
     end
   end
 
