@@ -1,0 +1,40 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      TAP: arsslensoft/tap
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Find Homebrew
+        run: |
+          for b in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+            [ -x "$b" ] && dirname "$b" >> "$GITHUB_PATH"
+          done
+          true
+      - name: Put this commit in place of the tap
+        run: |
+          brew tap-new --no-git "$TAP"
+          cp Formula/*.rb "$(brew --repository "$TAP")/Formula/"
+          brew trust --tap "$TAP"
+      - run: brew audit --strict --online "$TAP/klavidor-server"
+      - run: brew install "$TAP/klavidor-server"
+      - run: brew test "$TAP/klavidor-server"
